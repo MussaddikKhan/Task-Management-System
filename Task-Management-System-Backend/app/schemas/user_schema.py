@@ -3,7 +3,7 @@ from datetime import datetime
 
 class UserBase(BaseModel):
     email: EmailStr
-    role: str = "EMPLOYEE"
+    role: str = Field(..., pattern="^(ADMIN|EMPLOYEE)$", description="Role must be either 'admin' or 'employee'")
 
 class UserCreate(UserBase):
     password: str = Field(..., min_length=6, max_length=72)

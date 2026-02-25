@@ -1,5 +1,6 @@
 from typing import Optional, List
 from datetime import datetime, timezone
+from app.models.enums.TaskStatus import TaskStatus
 
 from app.database.database import db
 from app.schemas.task_schema import TaskCreate, TaskUpdate, TaskResponse
@@ -57,7 +58,7 @@ class TaskDAO:
         task_update.description,     
         task_update.assigned_to_id,  
         due_date,                   
-        task_update.status,         
+        TaskStatus.PENDING,         
         now,                        
         task_id                      
         )

@@ -1,5 +1,6 @@
 import uvicorn
 from fastapi import FastAPI
+from mangum import Mangum
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from contextlib import asynccontextmanager
@@ -48,6 +49,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
+handler = Mangum(app)
 
 app.add_middleware(AddCORSHeadersMiddleware)
 app.add_middleware(
